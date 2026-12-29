@@ -108,6 +108,32 @@ export const KINDS: Record<Kind, Words> = {
   free: ["இப்போது ஓய்வு", "I am free · 5 min"],
 };
 
+/** What the coach took her answer to mean. */
+const UNDERSTOOD: Record<Meaning, string> = {
+  five_minutes: "Food is cooking",
+  eaten: "I have eaten",
+  free: "I am free",
+  fine: "Nothing hurts",
+  sore_knee: "My knee hurts",
+  sore_shoulder: "My shoulder or arm hurts",
+  now: "Start now",
+  later: "Later",
+  ready: "Ready",
+  done: "Done",
+  tired: "I am tired",
+  pain: "It hurts",
+  dizzy: "I feel dizzy",
+  stop: "Stop",
+  unclear: "Not clear",
+};
+
+const LONGEST_SHOWN = 60;
+export function youSaid(text: string, meaning: Meaning): Words {
+  const letters = [...text.replace(/[.\s]+$/, "")];
+  const shown = letters.length > LONGEST_SHOWN ? `${letters.slice(0, LONGEST_SHOWN).join("")}…` : letters.join("");
+  return [`“${shown}”`, `You said: ${UNDERSTOOD[meaning]}`];
+}
+
 export const MOVES: Record<string, Words> = {
   wall_push_ups: ["சுவர் தள்ளுதல்", "Wall push-ups"],
   heel_drops: ["குதிகால் இறக்குதல்", "Slow heel drops"],

@@ -15,7 +15,7 @@ import { day, floor, ring } from "./kolam";
 import { kolamPicture, share } from "./share";
 import { linked } from "./signals";
 import { TapGuard } from "./taps";
-import { FAMILY, forFamily, KINDS, LEFT_OUT, MESSAGES, MOVES, REPLIES, SHARE, todayMinutes, WEEKDAYS, WORDS, type Words } from "./words";
+import { FAMILY, forFamily, KINDS, LEFT_OUT, MESSAGES, MOVES, REPLIES, SHARE, todayMinutes, WEEKDAYS, WORDS, youSaid, type Words } from "./words";
 
 const WAKE_PATIENCE = 2; // seconds
 const GET_READY = 1; // seconds, for "speak now" to be read out before recording
@@ -113,6 +113,11 @@ function status(): HTMLElement {
   const words = statusWords();
   const look = words === WORDS.listening ? "status live" : "status";
   return h("div", { class: look }, words && both(words));
+}
+
+/** Shows her what was heard, so she can tell when it was heard wrongly. */
+function heard(): HTMLElement | null {
+  return coach.heard && h("p", { class: "heard" }, both(youSaid(coach.heard.text, coach.heard.meaning)));
 }
 
 let lastStatus: Words | false = false;
@@ -474,12 +479,13 @@ function screen(state: State): Child[] {
       return [
         state.sets.length > 0 && kolam(state),
         spoken,
-        status(),
+        // It takes the place of the status, so nothing below it moves.
+        statusWords() ? status() : (heard() ?? status()),
         h("div", { class: "choices" }, ...reply(state.question as keyof typeof REPLIES)),
         h("div", { class: "row" }, whistled, stop),
       ];
     case "planning":
-      return [spoken, status(), stop];
+      return [heard(), spoken, status(), stop];
     case "waiting":
       return [
         h("div", { class: "clock" }),
@@ -504,7 +510,7 @@ function screen(state: State): Child[] {
     case "resting":
       return [kolam(state), both(WORDS.rest, "h2"), h("div", { class: "clock" }), stop];
     case "paused":
-      return [spoken, status(), ...reply("ready"), stop];
+      return [heard(), spoken, status(), ...reply("ready"), stop];
     case "ended": {
       const minutes = diary.minutesToShow(state.end);
       const today = minutes > 0 && h("p", { class: "today" }, both(todayMinutes(minutes)));
@@ -513,6 +519,7 @@ function screen(state: State): Child[] {
       const send = state.end === "finished" && minutes > 0;
       return [
         drawing,
+        heard(),
         spoken,
         today,
         minutes > 0 && week(),
@@ -557,7 +564,7 @@ function render(): void {
   const live = voices ? Boolean(voices.recording?.since) : doing.what === "listening" && !thinking;
   document.body.classList.toggle("live", live);
   announceStatus();
-  const now = JSON.stringify([!phone, phone?.hears, diary.cookerOn, state, doing, thinking, coach.voiceWorks, voices, shareNote]);
+  const now = JSON.stringify([!phone, phone?.hears, diary.cookerOn, state, doing, thinking, coach.voiceWorks, coach.heard, voices, shareNote]);
   if (now === shown) return;
   shown = now;
 

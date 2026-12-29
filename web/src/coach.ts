@@ -30,7 +30,8 @@ export class Coach {
   state: State = begin();
   doing: Doing = { what: "nothing" };
   voiceWorks = true;
-  lastHeard = "";
+  /** Her latest spoken answer, until something else happens. A button gives no text. */
+  heard: Heard | null = null;
   private current = new AbortController();
 
   constructor(
@@ -48,7 +49,7 @@ export class Coach {
     this.current.abort();
     this.current = new AbortController();
     this.state = state;
-    if (event.type === "heard") this.lastHeard = event.text;
+    this.heard = event.type === "heard" && event.text ? { meaning: event.meaning, text: event.text } : null;
     if (justEnded) this.tools.finished(state);
     this.show({ what: "nothing" });
     void this.run(effects, this.current.signal);
@@ -59,7 +60,7 @@ export class Coach {
     this.current.abort();
     this.state = begin();
     this.voiceWorks = true;
-    this.lastHeard = "";
+    this.heard = null;
     this.show({ what: "nothing" });
   }
 

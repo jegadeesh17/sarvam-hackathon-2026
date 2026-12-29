@@ -1,10 +1,14 @@
 # Five minutes for yourself
 
-Our entry for the Sarvam Year-End Hackathon, December 25 to 29, 2026, in the Hit the Gym track. Built by a team of two.
+Our entry for the Sarvam Year-End Hackathon, December 25 to 29, 2026, in the Hit the Gym track. Built by team Radiance: [Bharath Kumar](https://github.com/bharathbk8) and [Jegadeesh](https://github.com/jegadeesh17).
 
 A voice coach that helps a mother look after her health in the small gaps of her day at home. It coaches gentle strength moves while the food cooks, and easy indoor steps after she eats. It speaks Tamil, and she can answer by voice or with big buttons.
 
-**Try it:** https://five-minutes-coach.onrender.com
+**Try it:** https://five-minutes-coach-9z7y.onrender.com
+
+**Watch it (92 seconds):** https://youtu.be/7bUPXMXgII8
+
+The mother's and son's voices in the video are computer-made.
 
 <p>
   <img src="pictures/welcome.png" width="190" alt="The first screen, with a big Start button in Tamil and English">
@@ -35,6 +39,8 @@ To see the whole kolam, finish a session. It takes about five minutes.
 | Food is cooking | "I have five minutes" | About 5 minutes of standing strength moves |
 | She has eaten | "I have eaten" | 10 minutes of steps on the spot, now or in 15 minutes |
 | She is free | "I am free" | The same strength moves, plus one with a chair |
+
+After she speaks, the screen shows the words it heard and what it took them to mean, so a mistake is easy to spot.
 
 Each session draws a kolam, the pattern made with rice flour at the door of a Tamil home. Every set closes a part of the ring, and a finished session shows a whole kolam.
 
@@ -85,7 +91,7 @@ If Sarvam or the internet is not available, the session goes on with the saved v
 
 ## Privacy
 
-During a session the microphone stays on, for her answers and, unless she has switched it off, the cooker's whistle. Apart from her answers, its sound never leaves the phone. After a session, **Back to the start** turns the microphone off.
+During a session the microphone stays on, for her answers and, if she has switched cooker listening on, for the cooker's whistle. Apart from her answers, its sound never leaves the phone. After a session, **Back to the start** turns the microphone off.
 
 Her answer is recorded only for a few seconds after a question. It goes to our server and then to Sarvam. In strength sessions, what she said about pain and the names of her last moves also go to Sarvam, to choose the order of the moves. We do not save any of this. Her minutes, last moves and cooker choice are stored on her phone.
 

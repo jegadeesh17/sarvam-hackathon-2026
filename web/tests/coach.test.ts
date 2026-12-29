@@ -269,3 +269,19 @@ test("a button answer while the question is held cancels the five minutes", asyn
   expect(coach.state.end).not.toBe("unclear");
   expect(tools.move).toHaveBeenCalledTimes(1);
 });
+
+test("what she said is kept until something else happens, and a button leaves nothing", async () => {
+  const { coach } = setup();
+  coach.send({ type: "choose", kind: "cooking" });
+  coach.send({ type: "heard", question: "hurts", meaning: "pain", text: "நெஞ்சு வலிக்கிறது" });
+  expect(coach.state.end).toBe("pain");
+  expect(coach.heard).toEqual({ meaning: "pain", text: "நெஞ்சு வலிக்கிறது" });
+
+  coach.leave();
+  expect(coach.heard).toBeNull();
+  coach.send({ type: "choose", kind: "cooking" });
+  coach.send({ type: "heard", question: "hurts", meaning: "unclear", text: "டிவி" });
+  expect(coach.heard?.text).toBe("டிவி");
+  coach.send({ type: "heard", question: "hurts", meaning: "fine", text: "" });
+  expect(coach.heard).toBeNull();
+});
